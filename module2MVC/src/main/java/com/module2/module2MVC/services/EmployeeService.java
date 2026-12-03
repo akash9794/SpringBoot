@@ -2,6 +2,7 @@ package com.module2.module2MVC.services;
 
 import com.module2.module2MVC.dto.EmployeeDTO;
 import com.module2.module2MVC.entities.EmployeeEntity;
+import com.module2.module2MVC.exception.ResourceNotFoundException;
 import com.module2.module2MVC.repositories.EmployeeRepository;
 import org.springframework.util.ReflectionUtils;
 import org.modelmapper.ModelMapper;
@@ -49,14 +50,10 @@ public class EmployeeService {
     //This method will create new employee if employeeId does not exist
     //and update the employee details if the employeeID exists
     public EmployeeDTO updateEmployeeById(Long employeeID, EmployeeDTO employeeDTO) {
+        boolean exists = isExistsByEmployeeId(employeeID);
+        if (!exists) throw new ResourceNotFoundException("Employee not found with id: " + employeeID);
         EmployeeEntity employeeEntity = modelMapper.map(employeeDTO, EmployeeEntity.class);
-
-        if(employeeRepository.existsById(employeeID)) {
-            employeeEntity.setId(employeeID);
-        } else {
-            employeeEntity.setId(null);
-        }
-
+        employeeEntity.setId(employeeID);
         EmployeeEntity savedEmployeeEntity = employeeRepository.save(employeeEntity);
         return modelMapper.map(savedEmployeeEntity, EmployeeDTO.class);
     }
@@ -68,7 +65,7 @@ public class EmployeeService {
 
     public boolean deleteEmployeeById(Long employeeId) {
         boolean exists = isExistsByEmployeeId(employeeId);
-        if (!exists) return false;
+        if (!exists) throw new ResourceNotFoundException("Employee not found with id: " + employeeId);
         employeeRepository.deleteById(employeeId);
         return true;
     }

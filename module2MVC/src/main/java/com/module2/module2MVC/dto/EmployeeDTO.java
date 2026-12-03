@@ -16,7 +16,6 @@ public class EmployeeDTO {
     @Email(message = "Email must be a valid email")
     private String email;
 
-    @NotBlank(message = "Age of employee cannot be blank")
     @Max(value = 80, message = "Age of employee must be less than 80")
     @Min(value = 18, message = "Age of employee must be greater than 18")
     private Integer age;
@@ -39,11 +38,13 @@ public class EmployeeDTO {
     @AssertTrue(message = "The employee must be active")
     private Boolean active;
 
-    public EmployeeDTO(Long id, String name, String email, Integer age, LocalDate dateOfJoining, Boolean active) {
+    public EmployeeDTO(Long id, String name, String email, Integer age, String role, Double salary, LocalDate dateOfJoining, Boolean active) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.age = age;
+        this.role = role;
+        this.salary = salary;
         this.dateOfJoining = dateOfJoining;
         this.active = active;
     }
@@ -62,6 +63,14 @@ public class EmployeeDTO {
 
     public Integer getAge() {
         return age;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public Double getSalary() {
+        return salary;
     }
 
     public LocalDate getDateOfJoining() {
@@ -86,6 +95,14 @@ public class EmployeeDTO {
 
     public void setAge(Integer age) {
         this.age = age;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public void setSalary(Double salary) {
+        this.salary = salary;
     }
 
     public void setDateOfJoining(LocalDate dateOfJoining) {

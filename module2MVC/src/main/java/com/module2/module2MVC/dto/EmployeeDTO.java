@@ -1,6 +1,7 @@
 package com.module2.module2MVC.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.module2.module2MVC.annotations.EmployeeRoleValidation;
+import jakarta.validation.constraints.*;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
@@ -8,11 +9,34 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class EmployeeDTO {
     private Long id;
+    @NotBlank(message = "Name of employee cannot be blank")
+    @Size(min = 3, max = 20, message = "Number of charecters in name must be in range: [3, 10]")
     private String name;
+
+    @Email(message = "Email must be a valid email")
     private String email;
+
+    @NotBlank(message = "Age of employee cannot be blank")
+    @Max(value = 80, message = "Age of employee must be less than 80")
+    @Min(value = 18, message = "Age of employee must be greater than 18")
     private Integer age;
+
+    @NotBlank(message = "Role of employee cannot be blank")
+//    @Pattern(regexp = "^(ADMIN|USER)$", message = "Role of Employee must be ADMIN or USER")
+    @EmployeeRoleValidation //Custom Validation
+    private String role; //ADMIN, USER
+
+    @NotNull(message = "Salary of employee cannot be Null")
+    @Positive(message = "Salary of employee must be +ve")
+    @Digits(integer = 6, fraction = 2, message = "The salary must be in the form XXXXXX.XX")
+    @DecimalMax(value = "100000.99")
+    @DecimalMin(value = "100.50")
+    private Double salary;
+
+    @PastOrPresent(message = "DateOfJoining of an employee must be Past or Present")
     private LocalDate dateOfJoining;
 
+    @AssertTrue(message = "The employee must be active")
     private Boolean active;
 
     public EmployeeDTO(Long id, String name, String email, Integer age, LocalDate dateOfJoining, Boolean active) {
